@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ internship.title }} - Internship Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2rem;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 700px;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgb(0 0 0 / 0.1);
+        }
+        h1 {
+            margin-bottom: 0.5rem;
+        }
+        .details {
+            margin-top: 1rem;
+        }
+        .details p {
+            margin: 0.5rem 0;
+        }
+        a.btn-back {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.5rem 1rem;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        a.btn-back:hover {
+            background-color: #0056b3;
+        }
+        .fixed-heading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #007bff;  /* Blue background */
+  color: white;
+  font-weight: 600;
+  font-size: 20px;
+  text-align: center;
+  padding: 12px 0;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  z-index: 1000;
+}
+
+/* Push the page content down so it doesn't get hidden under the fixed header */
+body {
+  padding-top: 50px; /* height of the fixed heading */
+}
+    </style>
+</head>
+<body>
+    <div class="fixed-heading">
+    Internship Portal Management System
+</div>
+    <div class="container">
+        <h1>{{ internship.title }}</h1>
+        <p><strong>Location:</strong> {{ internship.location or 'N/A' }}</p>
+        <p><strong>Duration:</strong> {{ internship.duration or 'N/A' }}</p>
+        <p><strong>Posted on:</strong> {{ internship.created_at.strftime('%B %d, %Y') if internship.created_at else 'N/A' }}</p>
+        <div class="details">
+            <h3>Description</h3>
+            <p>{{ internship.description }}</p>
+        </div>
+
+        <a href="{{ url_for('company_dashboard') }}" class="btn-back">Back to Dashboard</a>
+    </div>
+</body>
+</html>

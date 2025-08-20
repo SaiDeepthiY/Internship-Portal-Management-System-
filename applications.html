@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Applications for {{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        h2 {
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ccc;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    
+    <h2>Applications for "{{ title }}"</h2>
+
+    {% if applications %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>College Roll No</th>
+                    <th>College Name</th>
+                    <th>Email</th>
+                    <th>Applied At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                    <tr>
+                        <td>{{ app.name }}</td>
+                        <td>{{ app.college_roll_no }}</td>
+                        <td>{{ app.college_name }}</td>
+                        <td>{{ app.email }}</td>
+                        <td>{{ app.applied_at }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No applications found for this internship.</p>
+    {% endif %}
+</body>
+</html>

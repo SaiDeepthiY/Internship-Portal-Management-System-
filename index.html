@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Internship Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Slide-in animation styles */
+        .section {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="nav-links">
+            <a href="#home" class="nav-link">Home</a>
+            <div class="dropdown">
+                <a href="#internships" class="dropbtn nav-link">Internships</a>
+                <div class="dropdown-content">
+                    <a href="#it" class="nav-link">IT</a>
+                    <a href="#nonit" class="nav-link">Non-IT</a>
+                </div>
+            </div>
+        </div>
+        
+            <div class="search-container">
+    <form action="/search" method="get">
+        <input type="text" name="query" placeholder="Search..." />
+        <input type="submit" value="Search" />
+    </form>
+    <div class="dropdown">
+        <button class="dropbtn">Login</button>
+        <div class="dropdown-content">
+            <a href="/student_login">Student</a>
+            <a href="/company_login">Company</a>
+        </div>
+    </div>
+</div>
+
+        </div>
+    </div>
+ <!-- Fixed Heading Below Navbar -->
+<div class="fixed-heading">
+    Internship Portal Management System
+</div>
+    <!-- About Us Section -->
+    <section id="home" class="section about-section" style="margin-top: 60px;">
+        <div class="container">
+            <div class="about-container" style="display: flex; align-items: center;">
+                <div class="about-content" style="flex: 1;">
+                    <h1>About Us</h1>
+                    <p>Our Internship Portal bridges the gap between students and companies, offering a streamlined platform for applying and managing internships.</p>
+                    <p>We empower students with real-world opportunities and provide organizations with access to fresh talent.</p>
+                </div>
+                <div class="about-image" style="flex: 1; text-align: right;">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3062/3062634.png" alt="Internship Illustration" style="max-width: 100%; height: auto;" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- General Internships Info Section -->
+    <section id="internships" class="section">
+        <div class="container">
+            <div style="display: flex; align-items: center;">
+                <div style="flex: 1;">
+                    <h2>Explore Internships</h2>
+                    <p>Our platform offers various internship opportunities across Technical and Non-Technical fields. Whether you're interested in development, data analysis, marketing, or HR, there's something here for you.</p>
+                </div>
+                <div style="flex: 1; text-align: right;">
+                    <img src="https://cdn-icons-png.flaticon.com/512/565/565547.png" alt="Explore Internships" style="max-width: 100%; height: 60%;" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // IntersectionObserver to add visible class when section scrolls into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Add click handler to nav links for smooth scroll + slide animation trigger
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                if (!targetSection) return;
+
+                // Smooth scroll handled by CSS
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+
+                // Restart slide-in animation by toggling .visible with a slight delay
+                targetSection.classList.remove('visible');
+                setTimeout(() => {
+                    targetSection.classList.add('visible');
+                }, 100);
+            });
+        });
+    </script>
+
+</body>
+</html>

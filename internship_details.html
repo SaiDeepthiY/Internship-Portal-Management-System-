@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ internship.title }} - Internship Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .details-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            font-family: 'Poppins', sans-serif;
+        }
+        .details-container h2 {
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+        .details-container p {
+            margin: 8px 0;
+        }
+        .apply-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        .apply-btn:hover {
+            background-color: #0056b3;
+        }
+        .fixed-heading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #007bff;  /* Blue background */
+  color: white;
+  font-weight: 600;
+  font-size: 20px;
+  text-align: center;
+  padding: 12px 0;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  z-index: 1000;
+}
+
+/* Push the page content down so it doesn't get hidden under the fixed header */
+body {
+  padding-top: 50px; /* height of the fixed heading */
+}
+    </style>
+</head>
+<body>
+    <div class="fixed-heading">
+    Internship Portal Management System
+</div>
+    <div class="details-container">
+        <h2>{{ internship.title }}</h2>
+        <p><strong>Company:</strong> {{ internship.company_name or internship.company_email }}</p>
+        <p><strong>Location:</strong> {{ internship.location }}</p>
+        <p><strong>Duration:</strong> {{ internship.duration }}</p>
+        <p><strong>Description:</strong></p>
+        <p>{{ internship.description }}</p>
+
+       <a href="{{ url_for('apply_internship', internship_id=internship.id) }}" class="apply-btn">Apply</a>
+
+
+    </div>
+</body>
+</html>

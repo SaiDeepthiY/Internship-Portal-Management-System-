@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Company Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+<style>
+    .fixed-heading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #007bff;  /* Blue background */
+  color: white;
+  font-weight: 600;
+  font-size: 20px;
+  text-align: center;
+  padding: 12px 0;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  z-index: 1000;
+}
+
+/* Push the page content down so it doesn't get hidden under the fixed header */
+body {
+  padding-top: 50px; /* height of the fixed heading */
+}
+
+</style>
+</head>
+<body>
+    <div class="fixed-heading">
+    Internship Portal Management System
+</div>
+    <div class="login-container">
+        <h2>Company Register</h2>
+        <form method="POST" action="{{ url_for('company_register') }}">
+            <input type="text" name="username" placeholder="Enter Company Name" required />
+            <input type="email" name="email" placeholder="Enter Email" required />
+            <input type="password" name="password" placeholder="Enter Password" required />
+            <button type="submit">Register</button>
+        </form>
+        {% if msg %}
+            <p class="error-msg">{{ msg }}</p>
+        {% endif %}
+        <p style="text-align:center; margin-top:10px;">
+            Already have an account? <a href="{{ url_for('company_login') }}">Login here</a>.
+        </p>
+    </div>
+</body>
+</html>
